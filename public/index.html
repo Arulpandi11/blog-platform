@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether - Premium Blogging Platform</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Gradients (Decorative) -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#" class="logo" id="btn-logo">
+        <span class="logo-icon">✦</span> Aether
+      </a>
+      
+      <nav class="nav-links">
+        <button id="btn-feed" class="nav-btn active">Feed</button>
+        <button id="btn-create-post-nav" class="nav-btn auth-only hidden">Create Post</button>
+      </nav>
+
+      <div class="auth-actions">
+        <!-- Guest Actions -->
+        <div id="guest-nav" class="nav-auth-group">
+          <button id="btn-login-trigger" class="btn btn-secondary">Log In</button>
+          <button id="btn-register-trigger" class="btn btn-primary">Sign Up</button>
+        </div>
+        <!-- User Actions -->
+        <div id="user-nav" class="nav-auth-group hidden">
+          <span class="user-greeting">Welcome, <strong id="nav-username">Guest</strong></span>
+          <button id="btn-logout" class="btn btn-danger">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="app-content">
+    <div class="container">
+      
+      <!-- Notifications / Alert Area -->
+      <div id="alert-container" class="alert-container"></div>
+
+      <!-- VIEW 1: Feed (List of Posts) -->
+      <section id="view-feed" class="app-view">
+        <div class="feed-header">
+          <div class="feed-title-block">
+            <h1 class="page-title">Explore Stories</h1>
+            <p class="page-subtitle">Discover perspectives, ideas, and debates from our community.</p>
+          </div>
+          <button id="btn-create-post-feed" class="btn btn-primary auth-only hidden">
+            <span>+</span> Write a Post
+          </button>
+        </div>
+        
+        <!-- Posts Grid -->
+        <div id="posts-grid" class="posts-grid">
+          <!-- Loading State -->
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading posts...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Single Post Detail -->
+      <section id="view-post-detail" class="app-view hidden">
+        <div class="detail-actions">
+          <button id="btn-back-to-feed" class="btn btn-text">← Back to Feed</button>
+          <div class="post-owner-actions hidden" id="post-owner-controls">
+            <button id="btn-edit-post" class="btn btn-secondary btn-sm">Edit Post</button>
+            <button id="btn-delete-post" class="btn btn-danger btn-sm">Delete</button>
+          </div>
+        </div>
+
+        <article class="post-article glass-card">
+          <header class="article-header">
+            <h1 id="post-detail-title" class="article-title">Post Title</h1>
+            <div class="article-meta">
+              <span class="meta-author">By <strong id="post-detail-author">Author</strong></span>
+              <span class="meta-separator">•</span>
+              <span id="post-detail-date" class="meta-date">Date</span>
+            </div>
+          </header>
+          <div id="post-detail-content" class="article-content">
+            <!-- Content goes here -->
+          </div>
+        </article>
+
+        <!-- Comments Section -->
+        <section class="comments-section">
+          <h2 class="section-title">Comments (<span id="comments-count">0</span>)</h2>
+          
+          <!-- Comment Form (Shown if logged in) -->
+          <div id="comment-form-container" class="comment-composer glass-card">
+            <form id="comment-form">
+              <textarea id="comment-input" placeholder="Join the discussion... Share your thoughts." required></textarea>
+              <div class="composer-actions">
+                <button type="submit" class="btn btn-primary">Post Comment</button>
+              </div>
+            </form>
+          </div>
+          
+          <!-- Comment Login Prompt (Shown if guest) -->
+          <div id="comment-login-prompt" class="comment-prompt glass-card">
+            <p>Please <a href="#" id="link-login-prompt">log in</a> or <a href="#" id="link-register-prompt">sign up</a> to write a comment.</p>
+          </div>
+
+          <!-- Comments List -->
+          <div id="comments-list" class="comments-list">
+            <!-- Comments loaded dynamically -->
+          </div>
+        </section>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL: Authentication (Login / Register) -->
+  <div id="auth-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-card">
+      <button class="modal-close" id="btn-close-auth-modal">×</button>
+      
+      <!-- Tab Headers -->
+      <div class="modal-tabs">
+        <button id="tab-login" class="tab-btn active">Log In</button>
+        <button id="tab-register" class="tab-btn">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="form-login" class="modal-form">
+        <h2 class="modal-title">Welcome Back</h2>
+        <p class="modal-subtitle">Log in to create posts and join discussions.</p>
+        
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" placeholder="Enter your username" required autocomplete="username">
+        </div>
+        
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Log In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="form-register" class="modal-form hidden">
+        <h2 class="modal-title">Create Account</h2>
+        <p class="modal-subtitle">Register to share your stories with the world.</p>
+        
+        <div class="form-group">
+          <label for="register-username">Username</label>
+          <input type="text" id="register-username" placeholder="At least 3 characters" required autocomplete="username">
+        </div>
+        
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" placeholder="At least 6 characters" required autocomplete="new-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Post Editor (Create / Edit) -->
+  <div id="post-modal" class="modal-overlay hidden">
+    <div class="modal-card post-modal-card glass-card">
+      <button class="modal-close" id="btn-close-post-modal">×</button>
+      
+      <h2 id="post-modal-title" class="modal-title">Write a New Story</h2>
+      
+      <form id="form-post" class="modal-form">
+        <input type="hidden" id="edit-post-id">
+        
+        <div class="form-group">
+          <label for="post-title">Title</label>
+          <input type="text" id="post-title" placeholder="Give your story a catchy title" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="post-content">Story Body</label>
+          <textarea id="post-content" placeholder="Tell your story... You can use basic spacing." required></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-post" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="btn-submit-post" class="btn btn-primary">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 Aether. Crafted with raw creativity.</p>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script src="app.js"></script>
+</body>
+</html>
